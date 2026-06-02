@@ -1,0 +1,13 @@
+*.asv
+*.fig
+*.mat
+*.pdf
+*.svg
+*.csv
+*.p
+
+# MATLAB/runtime outputs
+slprj/
+*.mex*
+*.mlappinstall
+*.mldatx

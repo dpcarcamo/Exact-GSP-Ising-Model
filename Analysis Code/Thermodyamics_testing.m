@@ -6,7 +6,7 @@ folders = split(currentPath, '\');
 newPath = join(folders(1:length(folders)-2),"\");
 
 addpath(strcat(newPath{1} , '\Stringer Data\Data'))
-%ExpData = matfile('natimg2800_M170717_MP033_2017-08-20.mat');
+ExpData = matfile('natimg2800_M170717_MP033_2017-08-20.mat');
 
 % Add Helper Function to Path
 newPath = join(folders(1:length(folders)-1),"\");
@@ -66,6 +66,7 @@ distanceMetric = distanceSMetric(5006,:);
 
 Ts = linspace(0.1,4);
 Specifics = zeros(size(Ts,2),4,1000);
+suss = zeros(size(Ts,2),4,1000);
 count = 1;
 for j = unique([10,100,1000])
     i = count;
@@ -94,8 +95,10 @@ for j = unique([10,100,1000])
         count2 = 1;
         for T = Ts
 
-            [Energy, Specific] = Thermodynamics(JGSP,hGSP, T);
-            Specifics(count2, i,k) = Specific;
+            %[Energy, Specific] = Thermodynamics(JGSP,hGSP, T);
+            [m, C, X, Z] = correlations_GSP_02(JGSP/T, hGSP/T);
+            %Specifics(count2, i,k) = Specific;
+            suss(count2, i,k) = sum(X,'all')/j;
             count2 = count2 + 1;
         
         end
@@ -108,7 +111,7 @@ nSpecifics = Specifics;
 nSpecifics(Specifics == 0) = nan;
 
 %%
-nSpecifics = nanmean(nSpecifics, 3);
+nSpecifics = nanmean(suss, 3);
 
 %%
 
@@ -128,9 +131,9 @@ load(filename)
 Ts = linspace(0.1,4);
 count2 = 1;
 for T = Ts
-
+    [m, C, X, Z] = correlations_GSP_02(JGSP/T, hGSP/T);
     [Energy, Specific] = Thermodynamics(JGSP,hGSP, T);
-    nSpecifics(count2, 4) = Specific;
+    nSpecifics(count2, 4) = sum(X,"all")/num_nuerons;
     count2 = count2 + 1
 
 end
@@ -141,7 +144,7 @@ Ns = [10,100,1000,10144];
 alphas = [0.25,0.5,0.75,1];
 cmap = colormap(winter);
 for c = 1:4
-    plot(Ts,nSpecifics(:,c)/Ns(c), 'Color',cmap(c*60,:),'LineWidth',2 )
+    plot(Ts,nSpecifics(:,c), 'Color',cmap(c*60,:),'LineWidth',2 )
     hold on
 end
 plot(ones(100,1),linspace(0,2.5), '--', 'Color', [0.6,0.6,0.6],'LineWidth',1)

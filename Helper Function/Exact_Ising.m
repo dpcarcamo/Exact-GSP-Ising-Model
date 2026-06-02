@@ -1,4 +1,4 @@
-function [meanspin, corr,threepoint, C] = Exact_Ising(J, h, kT)
+function [meanspin, corr, C,threepoint] = Exact_Ising(J, h, kT)
     %  USING 0,1 FOR SPINS
 
     numSpins = length(h);

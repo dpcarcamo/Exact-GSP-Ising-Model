@@ -1,4 +1,4 @@
-function [Jguess, hguess, Ent] = FindTree(mean, corr)
+function [Jguess, hguess, Ent, Ents] = FindTree(mean, corr)
     % Find the best tree
     Ent = sum(Entropy(mean)); % Entropy of independent model
 
@@ -7,6 +7,8 @@ function [Jguess, hguess, Ent] = FindTree(mean, corr)
     deltaS = deltaS - diag(diag(deltaS));
     spins = 1:numSpins;
     Jguess = zeros(numSpins,numSpins);
+    Ents = zeros(numSpins,1);
+    Ents(1) = Ent;
 
     hguess = log(mean./(1-mean));
     
@@ -30,10 +32,12 @@ function [Jguess, hguess, Ent] = FindTree(mean, corr)
     spins = spins(spins~=row );
     spins = spins(spins~=col );
     Ent = Ent - M;
+    Ents(2) = Ent;
     count = 1;
     for i= 1:numSpins
         [M, row, col, trow, tcol] = find_max_in_selected(deltaS, spins, connectedSpins); % Find maximum change in entropy
         Ent = Ent - M;
+        Ents(i + 2) = Ent;
         connectedSpins = [connectedSpins, row]; %Update list of already connected spins
         spins(trow) = [];
   

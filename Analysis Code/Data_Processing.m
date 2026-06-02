@@ -65,7 +65,7 @@ hold off
 
 
 %% Binarizing Data
-binary = (Response - mu)> 2*sigma;
+binary = (Response - mu)> 1*sigma;
 %imshow(binary)
 binary = double(binary);
 
@@ -138,7 +138,7 @@ zs = Locations(:,3);
 zlayer = (zs >  0);
 
 nodeLocations = Locations(zlayer,:);
-adjacencyMatrix = (JGSPrand(zlayer,zlayer) ~= 0 );
+adjacencyMatrix = (JTree(zlayer,zlayer) ~= 0 );
 
 
 

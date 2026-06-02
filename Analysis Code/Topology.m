@@ -7,7 +7,7 @@ newPath = join(folders(1:length(folders)-2),"\");
 
 addpath(strcat(newPath{1} , '\Model Data'))
 
-load("natimg2800_2017-08-20_Fitting.mat")
+load("natimg2800_M170717_MP033_2017-08-20resp.mat")
 
 
 %%

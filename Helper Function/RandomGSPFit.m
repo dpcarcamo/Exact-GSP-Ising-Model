@@ -1,4 +1,4 @@
-function [J, h, H] = RandomGSPFit(datamean, datacorr)
+function [J, h, H, Ents] = RandomGSPFit(datamean, datacorr)
     % Function to fit a random GSP network onto data. 
 
 
@@ -38,13 +38,15 @@ function [J, h, H] = RandomGSPFit(datamean, datacorr)
     Hind = sum(Entropy(datamean));
     H2 = MI2(datamean([row,col]),datacorr([row,col],[row,col]));
     H = Hind - H2(1,2);
+    Ents(1) = Hind;
+    Ents(2) = H;
 
 
     addedpairs = zeros(2*numSpins-3,2);
     addedpairs(1,1) = row;
     addedpairs(1,2) = col;
 
-    for step = 3:numSpins
+    for step = 3:numSpins 
 
         randidx = randi(2*step-5);
 
@@ -104,6 +106,7 @@ function [J, h, H] = RandomGSPFit(datamean, datacorr)
 
         
         H = H - deltaH;  
+        Ents(step) = H;
 
     end
     

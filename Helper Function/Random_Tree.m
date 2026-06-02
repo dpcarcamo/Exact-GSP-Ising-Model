@@ -1,4 +1,4 @@
-function [JTreeRand, hTreeRand, H] = Random_Tree(datamean,datacorr_pseudo)
+function [JTreeRand, hTreeRand, H, Ents] = Random_Tree(datamean,datacorr_pseudo)
 
 
     numSpins = length(datamean);
@@ -38,7 +38,10 @@ function [JTreeRand, hTreeRand, H] = Random_Tree(datamean,datacorr_pseudo)
 
     Hind = sum(Entropy(datamean));
     H2 = MI2(datamean,datacorr_pseudo);
-    H = Hind - H2(row,col);            
+    H = Hind - H2(row,col);         
+    Ents = zeros(numSpins,1);
+    Ents(1) = Hind;
+    Ents(2) = H;
 
     for i= 2:numSpins-1
 
@@ -58,6 +61,7 @@ function [JTreeRand, hTreeRand, H] = Random_Tree(datamean,datacorr_pseudo)
         hTreeRand(col) = hTreeRand(col) + log(exp(hTreeRand(row)) + 1)- log(exp(JTreeRand(row,col) + hTreeRand(row)  )+ 1);
         count = count + 1;
         H = H - H2(row,col) ; 
+        Ents(i+1) = H;
 
 
     end
