@@ -36,6 +36,3 @@ Common entry points include:
 - `Analysis Code/figure_2.m` through `Analysis Code/figure6.m` for figure
   generation workflows.
 
-The source code is committed as MATLAB files without modifying the original
-implementation logic. Generated figures, autosaves, and large data files are not
-intended to be committed.
